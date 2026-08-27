@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Del Valle Construcciones</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@500&family=Work+Sans:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS (BEM & Mobile First) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- TopNavBar -->
+    <header class="header">
+        <div class="header__container container">
+            <a href="#" class="logo header__logo">
+                <span class="logo__text">Del Valle Construcciones</span>
+            </a>
+            <nav class="nav header__nav">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#about" class="nav__link">NOSOTROS</a></li>
+                    <li class="nav__item"><a href="#projects" class="nav__link">PROYECTOS</a></li>
+                    <li class="nav__item"><a href="#metodologia" class="nav__link">METODOLOGÍA</a></li>
+                    <li class="nav__item"><a href="#services" class="nav__link">SERVICIOS</a></li>
+                    <li class="nav__item"><a href="#contacto" class="nav__link">CONTACTO</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section (Sobre Nosotros) -->
+        <section id="about" class="hero">
+            <div class="hero__container container">
+                <div class="hero__content reveal reveal--left">
+                    <span class="badge hero__badge">Sobre Nosotros</span>
+                    <h1 class="hero__title">Construimos con la solidez y confianza que tu proyecto merece</h1>
+                    <p class="hero__description">Llevamos más de tres décadas levantando obras impecables con materiales de primera y mano de obra experta. Nuestro compromiso es hacer las cosas bien desde el cimiento, garantizando seguridad y tu total tranquilidad.</p>
+                    <div class="hero__actions">
+                        <a href="#projects" class="btn btn--primary">Ver Portafolio</a>
+                    </div>
+                </div>
+                <div class="hero__visual reveal reveal--right">
+                    <figure class="hero__image-wrapper">
+                        <img src="img/Del-Valle-Construcciones-2.jpg" alt="Logo Del Valle Construcciones" class="hero__image">
+                    </figure>
+                    <div class="stats hero__stats">
+                        <p class="stats__number">30+</p>
+                        <p class="stats__label">Años de Experiencia</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Gallery Section -->
+        <section id="projects" class="portfolio">
+            <div class="portfolio__container container">
+                <div class="portfolio__header reveal">
+                    <div class="portfolio__text-content">
+                        <h2 class="portfolio__title">Nuestras Obras Maestras</h2>
+                        <p class="portfolio__description">Una selección aleatoria de nuestros últimos proyectos. Haz click en cualquier imagen para ampliarla.</p>
+                    </div>
+                </div>
+                
+                <!-- Random Gallery Container -->
+                <div id="random-gallery" class="gallery reveal reveal--delay-1">
+                    <!-- Images will be injected here via JS -->
+                </div>
+
+                <div style="margin-top: 3rem; text-align: center;" class="reveal reveal--delay-2">
+                    <a href="proyectos.html" class="btn btn--secondary">EXPLORAR TODOS LOS PROYECTOS <span class="material-symbols-outlined" style="vertical-align: middle; margin-left: 8px;">arrow_forward</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metodología Section -->
+        <section id="metodologia" class="metodologia">
+            <div class="container">
+                <div class="metodologia__wrapper reveal">
+                    <h2 class="metodologia__title">Metodología de Trabajo</h2>
+                    <p class="metodologia__text reveal reveal--delay-1">
+                        Hola, somos Del Valle Construcciones. Somos de la vieja escuela: nos gusta mirar a los ojos, estrechar la mano y hacer las cosas bien desde el primer momento. Nos preocupamos de cada detalle, porque sabemos que tu proyecto no es solo una obra, es un sueño o una inversión importante. Aquí todo se puede conversar; nos gusta la transparencia y que las cosas se hagan de la forma correcta, sin atajos.
+                    </p>
+                    <p class="metodologia__text reveal reveal--delay-2">
+                        Sabemos que cada proyecto es único y por eso no damos precios a la ligera. Es importante que sepas que si la obra tiene más de un piso, <strong>el precio variará</strong>. Para hacer las cosas bien, siempre es necesaria una evaluación en terreno. Además, el presupuesto final dependerá de factores reales: la ubicación geográfica, los permisos, la accesibilidad, la disponibilidad de materiales, las variaciones del mercado, la mano de obra, los valores unitarios según la unidad aplicable al tipo de obra, las dimensiones exactas, entre otros. Queremos darte la tranquilidad de un trabajo bien hecho, con cuentas claras desde el principio.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <div class="services__header reveal">
+                    <h2 class="services__title">Nuestros Servicios</h2>
+                    <p class="services__description">Cubrimos todas las necesidades para llevar tu proyecto a la realidad.</p>
+                </div>
+                <div class="services__list reveal reveal--delay-1">
+                    <span class="badge services__item">Obra gruesa</span>
+                    <span class="badge services__item">Obra liviana</span>
+                    <span class="badge services__item">Enfierradura</span>
+                    <span class="badge services__item">Cubicación</span>
+                    <span class="badge services__item">Albañilería</span>
+                    <span class="badge services__item">Ampliaciones</span>
+                    <span class="badge services__item">Pintura</span>
+                    <span class="badge services__item">Remodelaciones</span>
+                    <span class="badge services__item services__item--primary">Y más...</span>
+                </div>
+            </div>
+        </section>
+        <!-- Contactanos Section -->
+        <section id="contacto" class="contactanos">
+            <div class="container">
+                <h2 class="contactanos__title reveal">Contáctanos</h2>
+                <p class="contactanos__description reveal reveal--delay-1">Estamos listos para hacer realidad tu próximo proyecto. Hablemos.</p>
+                
+                <div class="contactanos__grid reveal reveal--delay-2">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/56964475866" target="_blank" rel="noopener noreferrer" class="social-btn social-btn--whatsapp">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                        </svg>
+                        WhatsApp
+                    </a>
+                    <!-- Gmail -->
+                    <a href="mailto:a.gonzalez.dvc.spa@gmail.com" target="_blank" rel="noopener noreferrer" class="social-btn social-btn--gmail">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+                        </svg>
+                        Gmail
+                    </a>
+                    <!-- Facebook -->
+                    <a href="https://web.facebook.com/profile.php?id=100092566496821&locale=es_LA" target="_blank" rel="noopener noreferrer" class="social-btn social-btn--facebook">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/>
+                        </svg>
+                        Facebook
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__main">
+                <div class="footer__brand reveal reveal--left">
+                    <a href="index.html" class="logo logo--footer">
+                        <img src="img/Del-Valle-Construcciones-2.jpg" alt="DEL VALLE Logo" class="logo__img">
+                        <span class="logo__text">DEL VALLE CONSTRUCCIONES</span>
+                    </a>
+                    <p class="footer__description">Elevando los estándares de la construcción civil a través de la precisión tecnológica y el compromiso inquebrantable.</p>
+                </div>
+                
+                <div class="footer__links-grid">
+                    <div class="footer__links-col">
+                        <h4 class="footer__links-title">Navegación</h4>
+                        <ul class="footer__links-list">
+                            <li><a href="index.html#about" class="footer__link">NOSOTROS</a></li>
+                            <li><a href="proyectos.html" class="footer__link">PROYECTOS</a></li>
+                            <li><a href="index.html#metodologia" class="footer__link">METODOLOGÍA</a></li>
+                            <li><a href="index.html#services" class="footer__link">SERVICIOS</a></li>
+                            <li><a href="index.html#contacto" class="footer__link">CONTACTO</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__links-col">
+                        <h4 class="footer__links-title">Legal</h4>
+                        <ul class="footer__links-list">
+                            <li><a href="legal.html" class="footer__link">POLÍTICA DE PRIVACIDAD</a></li>
+                            <li><a href="legal.html" class="footer__link">TÉRMINOS DE SERVICIO</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2026 DEL VALLE CONSTRUCCIONES.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span id="lightbox-close" class="material-symbols-outlined lightbox__close">close</span>
+        <img id="lightbox-img" src="" alt="Ampliada" class="lightbox__content">
+    </div>
+
+    <!-- Main JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

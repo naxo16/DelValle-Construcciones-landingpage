@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos - Del Valle Construcciones</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@500&family=Work+Sans:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- TopNavBar -->
+    <header class="header">
+        <div class="header__container container">
+            <a href="index.html" class="logo header__logo">
+                <span class="logo__text">DEL VALLE CONSTRUCCIONES</span>
+            </a>
+            <nav class="nav header__nav">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html#about" class="nav__link">NOSOTROS</a></li>
+                    <li class="nav__item"><a href="proyectos.html" class="nav__link" style="color: var(--color-primary); border-bottom: 2px solid var(--color-secondary);">PROYECTOS</a></li>
+                    <li class="nav__item"><a href="index.html#metodologia" class="nav__link">METODOLOGÍA</a></li>
+                    <li class="nav__item"><a href="index.html#services" class="nav__link">SERVICIOS</a></li>
+                    <li class="nav__item"><a href="index.html#contacto" class="nav__link">CONTACTO</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="portfolio" style="padding-top: 4rem;">
+            <div class="portfolio__container container">
+                <div class="portfolio__header reveal" style="margin-bottom: 2rem;">
+                    <div class="portfolio__text-content" style="max-width: 100%;">
+                        <h1 class="portfolio__title" style="font-size: var(--font-size-display-lg);">Todos los Proyectos</h1>
+                        <p class="portfolio__description">Explora nuestra colección completa de fotografías de obras y construcciones. Haz click en cualquier imagen para verla en detalle.</p>
+                    </div>
+                </div>
+                
+                <div id="full-gallery" class="gallery">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__main">
+                <div class="footer__brand reveal reveal--left">
+                    <a href="index.html" class="logo logo--footer">
+                        <img src="img/Del-Valle-Construcciones-2.jpg" alt="DEL VALLE Logo" class="logo__img">
+                        <span class="logo__text">DEL VALLE CONSTRUCCIONES</span>
+                    </a>
+                    <p class="footer__description">Elevando los estándares de la construcción civil a través de la precisión tecnológica y el compromiso inquebrantable.</p>
+                </div>
+                
+                <div class="footer__links-grid">
+                    <div class="footer__links-col">
+                        <h4 class="footer__links-title">Navegación</h4>
+                        <ul class="footer__links-list">
+                            <li><a href="index.html#about" class="footer__link">NOSOTROS</a></li>
+                            <li><a href="proyectos.html" class="footer__link">PROYECTOS</a></li>
+                            <li><a href="index.html#metodologia" class="footer__link">METODOLOGÍA</a></li>
+                            <li><a href="index.html#services" class="footer__link">SERVICIOS</a></li>
+                            <li><a href="index.html#contacto" class="footer__link">CONTACTO</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__links-col">
+                        <h4 class="footer__links-title">Legal</h4>
+                        <ul class="footer__links-list">
+                            <li><a href="legal.html" class="footer__link">POLÍTICA DE PRIVACIDAD</a></li>
+                            <li><a href="legal.html" class="footer__link">TÉRMINOS DE SERVICIO</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2026 DEL VALLE CONSTRUCCIONES.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span id="lightbox-close" class="material-symbols-outlined lightbox__close">close</span>
+        <img id="lightbox-img" src="" alt="Ampliada" class="lightbox__content">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryGrid = document.getElementById('full-gallery');
+            if (galleryGrid) {
+                // Load all 20 images
+                for (let i = 1; i <= 20; i++) {
+                    const imgPath = `img/${i}.jpg`;
+                    const wrapper = document.createElement('figure');
+                    wrapper.className = 'gallery__item reveal reveal--delay-' + ((i % 3) + 1);
+                    wrapper.innerHTML = `
+                        <img src="${imgPath}" alt="Proyecto ${i}" class="gallery__image" loading="lazy">
+                        <div class="gallery__overlay">
+                            <span class="material-symbols-outlined">zoom_in</span>
+                        </div>
+                    `;
+                    wrapper.addEventListener('click', () => openLightbox(imgPath));
+                    galleryGrid.appendChild(wrapper);
+                }
+            }
+
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            function openLightbox(src) {
+                if (lightbox && lightboxImg) {
+                    lightboxImg.src = src;
+                    lightbox.classList.add('lightbox--active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            if (lightboxClose && lightbox) {
+                lightboxClose.addEventListener('click', () => {
+                    lightbox.classList.remove('lightbox--active');
+                    document.body.style.overflow = '';
+                });
+                
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) {
+                        lightbox.classList.remove('lightbox--active');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>
