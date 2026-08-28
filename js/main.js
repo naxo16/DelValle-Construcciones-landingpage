@@ -1,4 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Mobile Menu Logic
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('nav--active');
+            
+            // Toggle icon between menu and close
+            if (mainNav.classList.contains('nav--active')) {
+                menuToggle.textContent = 'close';
+            } else {
+                menuToggle.textContent = 'menu';
+            }
+        });
+
+        // Close menu when a link is clicked
+        const navLinks = mainNav.querySelectorAll('.nav__link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('nav--active');
+                menuToggle.textContent = 'menu';
+            });
+        });
+    }
+
     // Random Gallery Logic
     const galleryGrid = document.getElementById('random-gallery');
     if (galleryGrid) {
