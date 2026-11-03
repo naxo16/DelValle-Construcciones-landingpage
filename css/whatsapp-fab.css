@@ -1,0 +1,354 @@
+/**
+ * WhatsApp Floating Action Button & Interactive Pop-up Card Styles
+ * Del Valle Construcciones
+ */
+
+/* Container fixed at bottom right */
+.wa-fab-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .wa-fab-container {
+        bottom: 16px;
+        right: 16px;
+    }
+}
+
+/* --- Interactive Pop-up Card --- */
+.wa-card {
+    pointer-events: auto;
+    margin-bottom: 14px;
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    background: rgba(26, 28, 30, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 106, 100, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    padding: 16px;
+    color: #f8f9fa;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.92);
+    transform-origin: bottom right;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.3s;
+}
+
+.wa-card--active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* Card Header */
+.wa-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wa-card__profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wa-card__avatar {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.wa-card__avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(0, 106, 100, 0.5);
+    display: block;
+}
+
+.wa-card__status-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 11px;
+    height: 11px;
+    background-color: #25D366;
+    border: 2px solid #1a1c1e;
+    border-radius: 50%;
+}
+
+.wa-card__info {
+    display: flex;
+    flex-direction: column;
+}
+
+.wa-card__title {
+    font-family: var(--font-family-headline, sans-serif);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.wa-card__status {
+    font-family: var(--font-family-body, sans-serif);
+    font-size: 11.5px;
+    color: #25D366;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    font-weight: 500;
+}
+
+.wa-card__status-pulse {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #25D366;
+    animation: wa-status-pulse 1.8s infinite;
+}
+
+@keyframes wa-status-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.3); }
+}
+
+/* Close Button */
+.wa-card__close-btn {
+    background: transparent;
+    border: none;
+    color: #c5c6ca;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.wa-card__close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.wa-card__close-btn .material-symbols-outlined {
+    font-size: 18px;
+}
+
+/* Card Body */
+.wa-card__body {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.wa-card__message {
+    font-family: var(--font-family-body, sans-serif);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #f0f1f2;
+    margin: 0 0 6px 0;
+}
+
+.wa-card__message strong {
+    color: var(--color-secondary-container, #79f7eb);
+}
+
+.wa-card__submessage {
+    font-family: var(--font-family-body, sans-serif);
+    font-size: 12px;
+    line-height: 1.4;
+    color: #c5c6ca;
+    margin: 0;
+}
+
+/* Card CTA */
+.wa-card__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background-color: #25D366;
+    color: #0B0F19;
+    font-family: var(--font-family-headline, sans-serif);
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wa-card__cta:hover {
+    background-color: #20ba59;
+    color: #0B0F19;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.55);
+}
+
+.wa-card__cta-icon {
+    flex-shrink: 0;
+}
+
+/* --- Floating Action Button (FAB) --- */
+.wa-fab-wrapper {
+    position: relative;
+    pointer-events: auto;
+}
+
+/* Subtle ambient pulse ring */
+.wa-fab-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background-color: #25D366;
+    opacity: 0.45;
+    animation: wa-halo-pulse 2.2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes wa-halo-pulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.18);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+}
+
+.wa-fab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: #25D366;
+    color: #0B0F19;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.55);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+}
+
+.wa-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 32px rgba(37, 211, 102, 0.75);
+}
+
+.wa-fab:active {
+    transform: scale(0.95);
+}
+
+.wa-fab__icon {
+    width: 32px;
+    height: 32px;
+    fill: #0B0F19;
+    transition: transform 0.25s ease;
+}
+
+.wa-fab:hover .wa-fab__icon {
+    transform: rotate(8deg);
+}
+
+/* Unread Badge */
+.wa-fab__badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: #e53935;
+    color: #ffffff;
+    font-size: 11px;
+    font-family: var(--font-family-headline, sans-serif);
+    font-weight: 800;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #1a1c1e;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    animation: wa-badge-bounce 2s infinite;
+}
+
+@keyframes wa-badge-bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-4px);
+    }
+    60% {
+        transform: translateY(-2px);
+    }
+}
+
+/* Tooltip on desktop hover */
+.wa-fab__tooltip {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .wa-fab__tooltip {
+        display: block;
+        position: absolute;
+        right: calc(100% + 14px);
+        top: 50%;
+        transform: translateY(-50%) translateX(6px);
+        background: #1a1c1e;
+        color: #f8f9fa;
+        font-family: var(--font-family-body, sans-serif);
+        font-size: 12.5px;
+        font-weight: 500;
+        padding: 7px 14px;
+        border-radius: 8px;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .wa-fab-wrapper:hover .wa-fab__tooltip {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+    }
+}
