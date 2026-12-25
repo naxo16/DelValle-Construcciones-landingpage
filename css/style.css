@@ -805,6 +805,11 @@ input, textarea, select {
   padding-top: 2rem;
   padding-bottom: 2rem;
   border-top: 1px solid rgba(69, 71, 73, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
 }
 
 .footer__copyright {
@@ -814,6 +819,22 @@ input, textarea, select {
   text-transform: uppercase;
   letter-spacing: -0.05em;
   opacity: 0.6;
+}
+
+.footer__credit {
+  color: var(--color-surface-variant);
+  font-family: var(--font-family-body);
+  font-size: 0.85rem;
+}
+
+.footer__credit-link {
+  color: var(--color-on-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.footer__credit-link:hover {
+  opacity: 0.85;
 }
 /* Gallery & Lightbox */
 .gallery {
